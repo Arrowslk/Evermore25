@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVERMORE'25 | Get-Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- Smooth Black Screen Fade-Out Preloader -->
+  <div id="pageFadeOverlay" class="page-fade-overlay" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a href="#top" class="brand-logo" aria-label="Evermore 25 Home">
+      <img src="logonobg.png" alt="Evermore'25 Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+      <span class="fallback-logo">EVERMORE'25</span>
+    </a>
+
+    <nav class="nav-actions">
+      <a href="#countdown-login" class="glass-btn glass-btn-sm">Countdown</a>
+      <a href="#login-box" class="glass-btn glass-btn-sm glass-gold">Login</a>
+      <a href="check.html" class="glass-btn glass-btn-sm">Admin Scan</a>
+    </nav>
+  </header>
+
+  <section id="top" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tag">SAME BATCH • ENDLESS MEMORIES</p>
+      <h1 class="hero-title">EVERMORE<span>'25</span></h1>
+      <p class="hero-subtitle">
+        Reuniting roots, sharing madness, and celebrating an unbreakable bond at our Grand Get-Together • Aqua Hotel, Aluthgama • 9:00 AM to 4:30 PM.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#countdown-login" class="glass-btn glass-gold">Join The Countdown</a>
+        <a href="#login-box" class="glass-btn">Member Login</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="countdown-login" class="white-section">
+    <div class="container">
+
+      <div class="countdown-wrapper">
+        <p class="countdown-label">GET-TOGETHER STARTS IN • JAN 10, 2027 • 9:00 AM – 4:30 PM • AQUA HOTEL, ALUTHGAMA</p>
+
+        <div class="countdown-grid" aria-live="polite">
+          <div class="time-box">
+            <span id="days" class="time-value">00</span>
+            <span class="time-unit">DAYS</span>
+          </div>
+          <div class="time-box">
+            <span id="hours" class="time-value">00</span>
+            <span class="time-unit">HOURS</span>
+          </div>
+          <div class="time-box">
+            <span id="minutes" class="time-value">00</span>
+            <span class="time-unit">MINUTES</span>
+          </div>
+          <div class="time-box">
+            <span id="seconds" class="time-value">00</span>
+            <span class="time-unit">SECONDS</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="login-box" class="login-bar-card">
+        <div class="login-header">
+          <h2>Batch Member Login</h2>
+          <p>Login first to fill your Get-Together ticket details</p>
+        </div>
+
+        <form id="loginForm" class="login-bar-form">
+          <div class="input-group">
+            <input type="text" id="loginUser" placeholder="Member Name or Index No." required />
+          </div>
+          <div class="input-group">
+            <input type="password" id="loginCode" placeholder="Passcode (e.g. 2025)" required />
+          </div>
+          <button type="submit" class="glass-btn glass-gold login-submit-btn">
+            Login
+          </button>
+        </form>
+
+        <p id="loginStatus" class="login-status" role="status"></p>
+      </div>
+
+      <div id="ticketSection" class="login-bar-card ticket-card" style="display: none;">
+        <div class="login-header">
+          <h2>Get-Together Pass Details</h2>
+          <p>Aqua Hotel, Aluthgama • 9:00 AM to 4:30 PM</p>
+        </div>
+
+        <form id="ticketForm" class="ticket-form-grid">
+          <div class="input-group">
+            <label for="fullName">Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="input-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" placeholder="Enter your address" required />
+          </div>
+
+          <div class="input-group">
+            <label for="batch">Batch</label>
+            <input type="text" id="batch" placeholder="e.g. 2022 O/L • 2025 A/L" required />
+          </div>
+
+          <div class="input-group">
+            <label for="photoInput">Photo</label>
+            <input type="file" id="photoInput" accept="image/*" required />
+          </div>
+
+          <div class="ticket-submit-wrap">
+            <button type="submit" id="submitTicketBtn" class="glass-btn glass-gold login-submit-btn">
+              Submit & Generate Ticket
+            </button>
+          </div>
+        </form>
+
+        <p id="ticketStatus" class="login-status" role="status"></p>
+      </div>
+
+      <div id="downloadSection" class="login-bar-card download-card" style="display: none;">
+        <div class="login-header">
+          <h2>Your Ticket Is Ready!</h2>
+          <p id="generatedIdText" class="ticket-id-badge"></p>
+        </div>
+
+        <div id="tempQrContainer" style="display:none;"></div>
+
+        <div class="ticket-preview-wrap">
+          <canvas id="ticketCanvas"></canvas>
+        </div>
+
+        <div class="ticket-submit-wrap">
+          <a id="downloadTicketBtn" class="glass-btn glass-gold login-submit-btn" download="Evermore25-Ticket.png">
+            Download Your Ticket Here
+          </a>
+        </div>
+      </div>
+
+      <section class="bank-info-card" aria-label="Payment / Account Details">
+        <div class="bank-card-top">
+          <div>
+            <h2 class="bank-title">ACCOUNT DETAILS </h2>
+          </div>
+          <span class="bank-chip">EVERMORE'25</span>
+        </div>
+
+        <div class="bank-rows">
+          <div class="bank-row-box">
+            <div class="bank-row-text">
+              <span class="bank-label">Account Number</span>
+              <strong id="bocAccountNumber" class="bank-acc-num">92268290</strong>
+            </div>
+            <button type="button" id="copyAccBtn" class="copy-acc-btn">Copy</button>
+          </div>
+
+          <div class="bank-row-box">
+            <div class="bank-row-text">
+              <span class="bank-label">Account Name</span>
+              <strong class="bank-value">O V S V Pinsari</strong>
+            </div>
+          </div>
+
+          <div class="bank-row-box">
+            <div class="bank-row-text">
+              <span class="bank-label">Bank</span>
+              <strong class="bank-value">BOC Bank</strong>
+            </div>
+          </div>
+
+          <div class="bank-row-box">
+            <div class="bank-row-text">
+              <span class="bank-label">Branch</span>
+              <strong class="bank-value">Mathugama</strong>
+            </div>
+          </div>
+        </div>
+
+        <p id="copyAccStatus" class="copy-status" role="status"></p>
+      </section>
+
+      <footer class="support-footer">
+        <p class="support-text">Having trouble with login, registration, or your ticket?</p>
+        <a
+          href="https://wa.me/qr/7XBIZM4PNJTOD1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-report-btn"
+        >
+          Report Any Problem to Admin
+        </a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    // Smooth Black Screen Fade-Out on Page Load
+    (function () {
+      const overlay = document.getElementById("pageFadeOverlay");
+      if (!overlay) return;
+
+      function fadeOutBlackScreen() {
+        if (overlay.classList.contains("fade-done")) return;
+        overlay.classList.add("fade-done");
+        setTimeout(() => {
+          overlay.style.display = "none";
+        }, 950);
+      }
+
+      window.addEventListener("load", () => {
+        setTimeout(fadeOutBlackScreen, 250);
+      });
+
+      setTimeout(fadeOutBlackScreen, 1600);
+    })();
+
+    // Copy BOC Account Number
+    const copyAccBtn = document.getElementById("copyAccBtn");
+    const copyAccStatus = document.getElementById("copyAccStatus");
+    const accNumText = document.getElementById("bocAccountNumber")?.textContent?.trim() || "92268290";
+
+    if (copyAccBtn) {
+      copyAccBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(accNumText);
+          } else {
+            const tempInput = document.createElement("input");
+            tempInput.value = accNumText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+          }
+          copyAccBtn.textContent = "Copied";
+          copyAccStatus.textContent = `Account number (${accNumText}) copied!`;
+          setTimeout(() => {
+            copyAccBtn.textContent = "Copy";
+          }, 2200);
+        } catch (err) {
+          copyAccStatus.textContent = `Account number: ${accNumText}`;
+        }
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
