@@ -2,8 +2,8 @@ const SUPABASE_URL = "https://jgulbaekrnuajuvxnbre.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpndWxiYWVrcm51YWp1dnhuYnJlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MDkyMDksImV4cCI6MjExMTE4NTIwOX0.PhYFbHGnDhUBNL2GO_WfpfsFS-Zx1i1DIAnp0Osytyw";
 const PHOTO_BUCKET = "evermore25-photos";
 
-// Target Date: 2027 January 10 at 9:00 AM (+05:30 Sri Lanka Time) | Event: 9:00 AM to 4:30 PM at Aqua Hotel, Aluthgama
-const targetDate = new Date("2027-01-10T09:00:00+05:30").getTime();
+// Target Date: 2027 January 11 at 9:00 AM (+05:30 Sri Lanka Time) | Event: 9:00 AM to 4:30 PM at Aqua Hotel, Aluthgama
+const targetDate = new Date("2027-01-11T09:00:00+05:30").getTime();
 const daysEl = document.getElementById("days");
 const hoursEl = document.getElementById("hours");
 const minutesEl = document.getElementById("minutes");
